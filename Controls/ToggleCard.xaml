@@ -1,0 +1,88 @@
+<UserControl x:Class="EazXPanel.Controls.ToggleCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root"
+             Height="46"
+             Margin="0,0,0,8"
+             Cursor="Hand"
+             MouseLeftButtonDown="OnCardMouseLeftButtonDown"
+             MouseEnter="OnCardMouseEnter"
+             MouseLeave="OnCardMouseLeave">
+    <Border x:Name="CardBorder"
+            CornerRadius="7"
+            BorderThickness="1.1"
+            Padding="14,0">
+        <Border.Background>
+            <SolidColorBrush x:Name="CardBgBrush" Color="#111115"/>
+        </Border.Background>
+        <Border.BorderBrush>
+            <SolidColorBrush x:Name="CardBorderBrush" Color="#202028"/>
+        </Border.BorderBrush>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Status Dot + Subtle Halo -->
+            <Grid Grid.Column="0" Width="12" Height="12" Margin="0,0,11,0" VerticalAlignment="Center">
+                <Ellipse x:Name="DotHalo" Width="12" Height="12" Opacity="0">
+                    <Ellipse.Fill>
+                        <RadialGradientBrush>
+                            <GradientStop Color="#99EF2D35" Offset="0"/>
+                            <GradientStop Color="#00EF2D35" Offset="1"/>
+                        </RadialGradientBrush>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <Ellipse x:Name="StatusDot" Width="5.5" Height="5.5" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Ellipse.Fill>
+                        <SolidColorBrush x:Name="DotBrush" Color="#63262B"/>
+                    </Ellipse.Fill>
+                </Ellipse>
+            </Grid>
+
+            <!-- Title -->
+            <TextBlock x:Name="TitleText"
+                       Grid.Column="1"
+                       Text="{Binding Title, ElementName=Root}"
+                       FontFamily="Segoe UI"
+                       FontSize="12.5"
+                       FontWeight="Medium"
+                       VerticalAlignment="Center">
+                <TextBlock.Foreground>
+                    <SolidColorBrush x:Name="TitleBrush" Color="#C6C6D0"/>
+                </TextBlock.Foreground>
+            </TextBlock>
+
+            <!-- Pill Switch -->
+            <Border x:Name="SwitchTrack"
+                    Grid.Column="2"
+                    Width="36"
+                    Height="19"
+                    CornerRadius="9.5"
+                    BorderThickness="1"
+                    VerticalAlignment="Center">
+                <Border.Background>
+                    <SolidColorBrush x:Name="TrackBrush" Color="#24242C"/>
+                </Border.Background>
+                <Border.BorderBrush>
+                    <SolidColorBrush x:Name="TrackBorderBrush" Color="#33333E"/>
+                </Border.BorderBrush>
+                <Ellipse x:Name="SwitchThumb"
+                         Width="13"
+                         Height="13"
+                         HorizontalAlignment="Left"
+                         Margin="2,0,0,0"
+                         VerticalAlignment="Center">
+                    <Ellipse.RenderTransform>
+                        <TranslateTransform x:Name="ThumbTransform" X="0"/>
+                    </Ellipse.RenderTransform>
+                    <Ellipse.Fill>
+                        <SolidColorBrush x:Name="ThumbBrush" Color="#9A9AA6"/>
+                    </Ellipse.Fill>
+                </Ellipse>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>
